@@ -121,7 +121,14 @@ static const Tinfo_Node keymgr_info = {
 
 /* __keymgr_global - contains pointers to keymgr data that needs to be
    global and known across all dlls/plugins.  */
-static struct {
+/* The libstdc++ of the ppc slice (GCC's exception runtime) finds the keymgr data through this symbol, which
+   libkeymgr of Mac OS X 10.5 exports: it is not static there. */
+#if defined(__ppc__)
+#define KEYMGR_GLOBAL_LINKAGE
+#else
+#define KEYMGR_GLOBAL_LINKAGE static
+#endif
+KEYMGR_GLOBAL_LINKAGE struct {
   /* Formerly, a pthreads semaphore for accessing the keymgr global data.  
      Now unused.  */
   void *unused;

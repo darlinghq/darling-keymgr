@@ -12,7 +12,8 @@ set(keymgr_sources
 )
 
 set(DYLIB_INSTALL_NAME "/usr/lib/system/libkeymgr.dylib")
-add_circular(keymgr FAT
+add_circular(keymgr FAT PPC PPC_STRICT
+	PPC_SIBLINGS system_kernel system_c system_malloc system_pthread platform system_dyld compiler_rt macho
 	SOURCES
 		 ${keymgr_sources}
 	SIBLINGS
