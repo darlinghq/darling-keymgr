@@ -29,5 +29,8 @@ add_circular(keymgr FAT PPC PPC_STRICT
 
 add_darling_static_library(keymgr_static SOURCES ${keymgr_sources})
 make_fat(keymgr_static)
+if (DARLING_PPC)
+	darling_ppc_static_library(keymgr_static SOURCES ${keymgr_sources})
+endif ()
 
 install(TARGETS keymgr DESTINATION libexec/darling/usr/lib/system)
