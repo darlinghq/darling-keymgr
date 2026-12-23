@@ -121,9 +121,15 @@ static const Tinfo_Node keymgr_info = {
 
 /* __keymgr_global - contains pointers to keymgr data that needs to be
    global and known across all dlls/plugins.  */
-/* The libstdc++ of the ppc slice (GCC's exception runtime) finds the keymgr data through this symbol, which
-   libkeymgr of Mac OS X 10.5 exports: it is not static there. */
-#if defined(__ppc__)
+/* Code built against older SDKs (GCC's exception runtime, linked into ppc and i386 programs) binds this
+   symbol from libSystem. */
+/* QUIRK: exported by the 32-bit slices only, as older Mac OS X releases did.
+   Not documented. Evidence: third-party ppc and i386 executables have a
+   two-level, non-weak import of ___keymgr_global from libSystem (symbol
+   table), so their link-time libSystem exported it; macOS 10.14.4 (i386,
+   x86_64) and 26.7.3 (x86_64) no longer do.
+   Test: tests/src/keymgr_global.c in the darling repository. */
+#if defined(__ppc__) || defined(__i386__)
 #define KEYMGR_GLOBAL_LINKAGE
 #else
 #define KEYMGR_GLOBAL_LINKAGE static
